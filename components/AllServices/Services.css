@@ -1,0 +1,79 @@
+/* Sadav Puja — Services page styles
+   Loaded only on this page via `import "./services.css"` in page.tsx */
+
+.font-display {
+  font-family: var(--font-display), "Georgia", serif;
+}
+
+.font-accent {
+  font-family: var(--font-accent), "Georgia", serif;
+  font-style: italic;
+}
+
+.font-body {
+  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Gentle, continuous flame flicker on the hero diya illustration */
+@keyframes flame-flicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 1;
+  }
+  25% {
+    transform: scaleY(1.05) scaleX(0.97);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scaleY(0.96) scaleX(1.02);
+    opacity: 1;
+  }
+  75% {
+    transform: scaleY(1.03) scaleX(0.98);
+    opacity: 0.95;
+  }
+}
+
+.animate-flame {
+  transform-origin: 50% 78%;
+  animation: flame-flicker 3.4s ease-in-out infinite;
+}
+
+/* Slow ambient rotation for the outermost dashed ring behind the diya */
+@keyframes ring-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-ring-slow {
+  transform-origin: 50% 50%;
+  animation: ring-rotate 90s linear infinite;
+}
+
+.animate-ring-slower {
+  transform-origin: 50% 50%;
+  animation: ring-rotate 140s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flame,
+  .animate-ring-slow,
+  .animate-ring-slower {
+    animation: none !important;
+  }
+}
+
+/* Faint radial glow behind the hero medallion */
+.hero-glow {
+  background: radial-gradient(circle at center, rgba(199, 144, 56, 0.22), rgba(199, 144, 56, 0) 70%);
+}
+
+/* Keyboard focus ring, consistent with the palette (overrides Tailwind default outline color) */
+.sadev-services a:focus-visible,
+.sadev-services button:focus-visible {
+  outline: 2px solid #b8842e;
+  outline-offset: 3px;
+  border-radius: 4px;
+}

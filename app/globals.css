@@ -1,0 +1,264 @@
+
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+body .puja-havan-section,
+body .puja-havan-section * {
+  font-family: var(--font-devanagari), sans-serif !important;
+  box-sizing: border-box !important;
+}
+
+body .puja-havan-section .puja-slider-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 24px !important;
+}
+
+body .puja-havan-section .puja-card-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 24px !important;
+  flex: 1 1 auto !important;
+}
+
+@media (max-width: 768px) {
+  body .puja-havan-section .puja-card-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+body .puja-havan-section .puja-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  background: #fff !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+  margin: 0 !important;
+}
+
+body .puja-havan-section .events-thumb {
+  position: relative !important;
+  width: 100% !important;
+  height: 220px !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+}
+
+body .puja-havan-section .events-thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+body .puja-havan-section .puja-card-body {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-grow: 1 !important;
+  padding: 24px !important;
+}
+
+body .puja-havan-section .puja-category {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #b91c1c !important;
+  display: block !important;
+  margin-bottom: 8px !important;
+}
+
+body .puja-havan-section .event-title h5 {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  margin: 0 0 4px 0 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+body .puja-havan-section .event-title h6 {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+body .puja-havan-section .event-excerpt p {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: #555 !important;
+  margin: 0 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+body .puja-havan-section .puja-card-spacer {
+  flex-grow: 1 !important;
+}
+
+body .puja-havan-section .puja-book-btn {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  background: #14532d !important;
+  color: #fff !important;
+  padding: 12px 16px !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: background 0.2s ease !important;
+}
+
+body .puja-havan-section .puja-book-btn:hover {
+  background: #0f3d20 !important;
+}
+
+body .puja-havan-section .puja-slider-arrow {
+  flex-shrink: 0 !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: #14532d !important;
+  color: #fff !important;
+  font-size: 20px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2) !important;
+  transition: background 0.2s ease, transform 0.2s ease !important;
+}
+
+body .puja-havan-section .puja-slider-arrow:hover {
+  background: #0f3d20 !important;
+  transform: scale(1.08) !important;
+}
+
+html {
+  overflow-y: scroll;
+}
+
+ @keyframes diyaFlicker {
+          0%,
+          100% {
+            opacity: 1;
+            transform: scaleY(1) scaleX(1);
+          }
+          50% {
+            opacity: 0.85;
+            transform: scaleY(1.06) scaleX(0.95);
+          }
+        }
+        #puja-havan-section .diya-flame {
+          animation: diyaFlicker 2.6s ease-in-out infinite;
+        }
+
+        /* The theme applies a large padding-top (~70px) to generic
+           section classes on mobile, with !important, which beats the
+           inline paddingTop:"2px" above. Overriding it here with an
+           equally-forceful, ID-scoped rule so it only affects this
+           section and only on mobile. */
+        @media (max-width: 767px) {
+          #puja-havan-section {
+            padding-top: 0 !important;
+          }
+        }
+
+        .footer-logo {
+  max-width: 180px;
+  height: auto;
+  filter: brightness(1.05);   /* Helps if logo is light */
+}
+
+
+.contact-custom-card {
+    position: relative;
+    height: 420px;
+    border-radius: 22px;
+    overflow: hidden;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.contact-custom-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+
+    background: rgba(0,0,0,.62);
+
+    transition: .35s;
+}
+
+.contact-custom-card:hover .contact-custom-overlay{
+    background: rgba(191,10,48,.82);
+}
+
+.contact-custom-icon{
+    font-size:60px;
+    color:#fff;
+    margin-bottom:25px;
+}
+
+.contact-custom-card h3{
+    color:#fff;
+    font-size:40px;
+    font-weight:700;
+    margin-bottom:20px;
+    font-family:Georgia, serif;
+}
+
+.contact-custom-card p,
+.contact-custom-card a{
+    color:#fff;
+    font-size:28px;
+    text-align:center;
+    text-decoration:none;
+    line-height:1.6;
+}
+
+.contact-custom-card a:hover{
+    color:#ffd46b;
+}
